@@ -374,13 +374,13 @@ describe("start", () => {
   });
 });
 
-describe("the loop after start", () => {
-  const started = async (): Promise<string> => {
-    await add("rebuild billing", { harness: "codex" }, world.deps);
-    await start(["t-1"], {}, world.deps);
-    return attach("t-1");
-  };
+const started = async (): Promise<string> => {
+  await add("rebuild billing", { harness: "codex" }, world.deps);
+  await start(["t-1"], {}, world.deps);
+  return attach("t-1");
+};
 
+describe("the loop after start", () => {
   it("reports status from evidence, as JSON the chat can act on", async () => {
     await started();
     await add("queued one", {}, world.deps);
